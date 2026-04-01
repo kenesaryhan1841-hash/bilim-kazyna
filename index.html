@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Білім Қазына ✦ Интерактивная школа 2 класса</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap');
+     
+        :root {
+            --blue: #00AEEF;
+            --gold: #FFD700;
+        }
+     
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+     
+        body {
+            font-family: 'Comic Neue', cursive;
+            background: linear-gradient(180deg, #00AEEF 0%, #87CEEB 100%);
+            color: #333;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+     
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: repeating-linear-gradient(45deg, transparent, transparent 40px, rgba(255,215,0,0.15) 40px, rgba(255,215,0,0.15) 80px);
+            pointer-events: none;
+            z-index: 0;
+        }
+     
+        header {
+            background: var(--gold);
+            color: var(--blue);
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            position: relative;
+            z-index: 10;
+            border-bottom: 8px solid #00AEEF;
+        }
+     
+        .logo { font-size: 42px; }
+        .title { font-size: 28px; font-weight: 700; text-shadow: 2px 2px 0 #00AEEF; }
+     
+        .hero {
+            background: white;
+            padding: 8px 20px;
+            border-radius: 50px;
+            box-shadow: 0 4px 10px rgba(0,174,239,0.3);
+            font-size: 20px;
+            text-align: center;
+        }
+     
+        .score {
+            background: white;
+            color: var(--blue);
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-size: 24px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 10px rgba(0,174,239,0.3);
+        }
+     
+        main { padding: 30px 20px; max-width: 1100px; margin: 0 auto; position: relative; z-index: 5; }
+     
+        .screen { display: none; }
+        .screen.active { display: block; }
+     
+        .welcome { font-size: 42px; margin-bottom: 20px; color: white; text-shadow: 4px 4px 0 #00AEEF; text-align: center; }
+     
+        .character { font-size: 140px; margin: 20px 0; animation: bounce 2s infinite; text-align: center; }
+     
+        .buttons-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+     
+        .subject-btn {
+            background: white;
+            border: 8px solid var(--gold);
+            border-radius: 30px;
+            padding: 35px 20px;
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            box-shadow: 8px 8px 0 #00AEEF;
+            transition: all 0.3s;
+            cursor: pointer;
+            min-height: 160px;
+            text-align: center;
+            line-height: 1.2;
+        }
+     
+        .subject-btn:hover { transform: scale(1.08) rotate(2deg); }
+     
+        .ornament-frame {
+            border: 12px solid transparent;
+            border-image: linear-gradient(45deg, #FFD700, #00AEEF) 1;
+            background: white;
+            border-radius: 30px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 0 #00AEEF;
+        }
+     
+        .lesson-content {
+            background: white;
+            border-radius: 35px;
+            padding: 35px;
+            box-shadow: 12px 12px 0 #00AEEF;
+            max-width: 950px;
+            margin: 0 auto;
+        }
+     
+        .explanation { font-size: 28px; line-height: 1.5; margin: 25px 0; color: #333; }
+     
+        .task { font-size: 34px; margin: 30px 0; text-align: center; font-weight: 700; color: #00AEEF; word-break: break-word; }
+     
+        .options { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+     
+        .option-btn {
+            background: #00AEEF;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            padding: 28px 20px;
+            font-size: 28px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 6px 6px 0 #FFD700;
+            transition: all 0.2s;
+            word-break: break-word;
+        }
+     
+        .nav-btn {
+            background: #FFD700;
+            color: #00AEEF;
+            border: none;
+            border-radius: 50px;
+            padding: 16px 35px;
+            font-size: 24px;
+            font-weight: 700;
+            margin: 15px;
+            cursor: pointer;
+            box-shadow: 6px 6px 0 #00AEEF;
+        }
+     
+        .back-btn {
+            position: fixed;
+            bottom: 30px; left: 30px;
+            background: white; color: #00AEEF;
+            border: 6px solid #FFD700;
+            border-radius: 50%;
+            width: 75px; height: 75px;
+            font-size: 42px;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 6px 6px 0 #00AEEF;
+            z-index: 100;
+            cursor: pointer;
+        }
+
+        #answer-input {
+            width: 100%;
+            max-width: 720px;
+            padding: 35px 25px;
+            font-size: 38px;
+            text-align: center;
+            border: 8px solid var(--gold);
+            border-radius: 30px;
+            outline: none;
+            font-family: 'Comic Neue', cursive;
+            margin: 25px auto;
+            display: block;
+            box-shadow: 8px 8px 0 #00AEEF;
+        }
+
+        .modal {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.75);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+     
+        .modal-content {
+            background: white;
+            padding: 50px 60px;
+            border-radius: 40px;
+            text-align: center;
+            box-shadow: 15px 15px 0 #FFD700;
+            max-width: 520px;
+        }
+
+        .ingredients-game { text-align: center; margin: 30px 0; }
+        .pot {
+            width: 260px; height: 260px; margin: 20px auto;
+            background: #FF8C00; border-radius: 50% 50% 40% 40%;
+            border: 18px solid #8B4513; font-size: 90px;
+            box-shadow: 0 10px 0 #00AEEF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            position: relative;
+        }
+        .ingredients-container {
+            display: flex; flex-wrap: wrap; gap: 18px;
+            justify-content: center; margin: 30px 0;
+        }
+        .ingredient {
+            padding: 18px 24px; background: white;
+            border: 7px solid #FFD700; border-radius: 25px;
+            font-size: 26px; cursor: grab; box-shadow: 6px 6px 0 #00AEEF;
+            user-select: none;
+        }
+        .pot-ingredient {
+            font-size: 22px;
+            margin: 4px;
+            padding: 6px 12px;
+            background: #fff;
+            border: 3px solid #FFD700;
+            border-radius: 15px;
+            display: inline-block;
+            cursor: grab;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-25px); }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div style="display:flex; align-items:center; gap:15px;">
+            <div class="logo">🏕</div>
+            <div>
+                <div class="title">Білім Қазына</div>
+                <div style="font-size:18px;">✦ Интерактивная школа 2 класса ✦</div>
+            </div>
+        </div>
+     
+        <div class="hero">
+            👋 Привет! Я Алдар Косе!<br>
+            <span style="font-size:18px;">Давай учиться весело! ☀️</span>
+        </div>
+     
+        <div class="score">
+            Баллы: <span id="score-value">0</span> 🏆
+        </div>
+    </header>
+
+    <main>
+        <div id="main-screen" class="screen active">
+            <div style="text-align:center;">
+                <h1 class="welcome">Добро пожаловать!<br>Давай начнём интересный урок!</h1>
+                <div class="character">🦊</div>
+                <p style="font-size:30px; color:white; margin:30px 0;">Выбери предмет и начинай учиться!</p>
+                <div class="buttons-container" id="subject-buttons"></div>
+            </div>
+        </div>
+
+        <div id="subject-screen" class="screen">
+            <div class="ornament-frame">
+                <button onclick="goBackToMain()" class="nav-btn" style="float:left;">← На главную</button>
+                <h2 id="subject-title" style="font-size:42px; text-align:center; color:#00AEEF; margin:15px 0;"></h2>
+            </div>
+            <div id="themes-list" style="display:grid; gap:25px;"></div>
+        </div>
+
+        <div id="lesson-screen" class="screen">
+            <div class="lesson-content">
+                <button onclick="goBackFromLesson()" class="nav-btn" style="float:left;">← Назад</button>
+                <h2 id="theme-title" style="font-size:38px; text-align:center; margin:25px 0; color:#00AEEF;"></h2>
+             
+                <div id="explanation-section">
+                    <h3 style="color:#FFD700; font-size:34px; margin:25px 0 15px;">📖 Давай разберёмся!</h3>
+                    <div id="explanation-text" class="explanation"></div>
+                    <button onclick="startPractice()" class="nav-btn" style="background:#00AEEF; color:white; margin:40px auto; display:block;">
+                        Начать задания! 🎯
+                    </button>
+                </div>
+             
+                <div id="practice-section" style="display:none;"></div>
+             
+                <div id="game-section" style="display:none;">
+                    <h3 style="color:#FFD700; font-size:34px; text-align:center; margin-bottom:20px;">Игра: Собери наурыз-коже!</h3>
+                    <p style="text-align:center; font-size:26px;">Перетащи ровно 7 правильных продуктов в казан</p>
+                   
+                    <div class="ingredients-game">
+                        <div id="pot" class="pot" ondrop="dropToPot(event)" ondragover="allowDrop(event)">
+                            🥣<br>
+                            <span id="pot-content" style="font-size:18px; display:block; margin-top:10px;"></span>
+                        </div>
+                        <div id="ingredients-container" class="ingredients-container"></div>
+                    </div>
+                   
+                    <div style="text-align:center; margin:25px 0;">
+                        <button onclick="checkGameResult()" id="check-game-btn" class="nav-btn" style="background:#00AEEF; color:white; display:none;">Проверить результат</button>
+                        <button onclick="resetNauryzGame()" id="reset-game-btn" class="nav-btn" style="background:#FF6347; color:white; display:none; margin-left:15px;">Начать заново</button>
+                    </div>
+                   
+                    <div id="game-feedback" style="margin-top:30px; font-size:36px; text-align:center; min-height:70px;"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <button onclick="goBack()" class="back-btn" id="global-back-btn" style="display:none;">←</button>
+
+    <div id="success-modal" class="modal">
+        <div class="modal-content">
+            <div style="font-size:100px;">🎉</div>
+            <h2 style="font-size:45px; color:#00AEEF;">Молодец!</h2>
+            <p id="modal-text" style="font-size:28px; margin:25px 0;"></p>
+            <button onclick="closeModal()" class="nav-btn" style="background:#00AEEF; color:white; padding:20px 50px; font-size:28px;">
+                Продолжить
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // ====================== ЗВУКИ ======================
+        let correctSound = new Audio("https://orangefreesounds.com/wp-content/uploads/2021/04/Correct-answer-ding-sound-effect.mp3");
+        let wrongSound = new Audio("https://www.myinstants.com/media/sounds/extremely-loud-incorrect-buzzer_0cDaG20.mp3");
+
+        let audioUnlocked = false;
+
+        function unlockAudio() {
+            if (!audioUnlocked) {
+                correctSound.play().then(() => correctSound.pause()).catch(() => {});
+                wrongSound.play().then(() => wrongSound.pause()).catch(() => {});
+                audioUnlocked = true;
+            }
+        }
+
+        function playCorrect() {
+            unlockAudio();
+            correctSound.currentTime = 0;
+            correctSound.play().catch(() => {});
+        }
+
+        function playWrong() {
+            unlockAudio();
+            wrongSound.currentTime = 0;
+            wrongSound.play().catch(() => {});
+        }
+
+        // ====================== ДАННЫЕ ======================
+        const subjectsData = {
+            math: {
+                name: "Математика 📘",
+                icon: "📘",
+                themes: [
+                    {
+                        id: 1,
+                        title: "Умножение и деление",
+                        explanation: `
+                            Сегодня мы отправимся в математическое приключение!<br><br>
+                            <strong>Умножение</strong> — это сложение одинаковых чисел.<br>
+                            Например: 3 + 3 + 3 = 9 → 3 × 3 = 9<br><br>
+                            <strong>Деление</strong> — это деление поровну.<br>
+                            Например: 8 яблок разделили на 4 тарелки → 8 : 4 = 2<br><br>
+                            Умножение и деление помогают друг другу!
+                        `,
+                        tasks: [
+                            { type: "choice", q: "5 × 3 =", options: ["12", "15", "18", "20"], correct: "15" },
+                            { type: "choice", q: "30 × 2 =", options: ["60", "62", "90", "32"], correct: "60" },
+                            { type: "input", q: "7 × 4 = ?", correct: "28", hint: "Сложи 7 четыре раза" },
+                            { type: "input", q: "12 ÷ 3 =", correct: "4" }
+                        ]
+                    }
+                ]
+            },
+            science: {
+                name: "Познание мира 🌍",
+                icon: "🌍",
+                themes: [
+                    {
+                        id: 1,
+                        title: "Наурыз мейрамы – праздник весны",
+                        explanation: `
+                            Наурыз мейрамы — самый долгожданный праздник весны в Казахстане.<br><br>
+                            Он отмечается 21–23 марта. Это праздник обновления природы и начала нового года.<br><br>
+                            Люди ходят в гости, поздравляют друг друга и получают бата — благословение от старших.<br><br>
+                            Главное блюдо праздника — наурыз-коже. Оно готовится из 7 продуктов.
+                        `,
+                        tasks: [
+                            { type: "choice", q: "Когда празднуют Наурыз мейрамы?", options: ["1 января", "8 марта", "21–23 марта", "9 мая"], correct: "21–23 марта" },
+                            { type: "choice", q: "Праздник весны и начала нового года — это...", options: ["Праздник единства народа", "Международный женский день", "Наурыз мейрамы"], correct: "Наурыз мейрамы" },
+                            { type: "input", q: "В каком месяце празднуют Наурыз?", correct: "март" },
+                            { type: "input", q: "Сколько продуктов должно быть в наурыз-коже?", correct: "7" },
+                            { type: "choice", q: "Что означает слово «бата»?", options: ["новая книга", "благословение", "подарок"], correct: "благословение" },
+                            { type: "choice", q: "Главное угощение на Наурызе — это...", options: ["наурыз-коже", "курт", "айран"], correct: "наурыз-коже" }
+                        ]
+                    }
+                ]
+            },
+            english: {
+                name: "Английский язык 🇬🇧",
+                icon: "🇬🇧",
+                themes: [
+                    {
+                        id: 1,
+                        title: "I can do this! (My Free Time)",
+                        explanation: `
+                            Сегодня мы учим глаголы действий и конструкцию <strong>can / can't</strong>.<br><br>
+                            Новые слова:<br>
+                            run — бегать<br>
+                            fly — летать<br>
+                            swim — плавать<br>
+                            ride a bike — кататься на велосипеде<br>
+                            dance — танцевать
+                        `,
+                        tasks: [
+                            { type: "choice", q: "Can you run?", options: ["Yes, I can.", "No, I can't."], correct: "Yes, I can." },
+                            { type: "choice", q: "Can a bird fly?", options: ["Yes, it can.", "No, it can't."], correct: "Yes, it can." },
+                            { type: "input", q: "I _____ ride a bike.", correct: "can" },
+                            { type: "input", q: "A fish can _____ .", correct: "swim" }
+                        ]
+                    }
+                ]
+            }
+        };
+
+        let score = 0;
+        let currentSubjectKey = null;
+        let currentTheme = null;
+        let allThemeTasks = [];
+        let currentTasks = [];
+        let currentTaskIndex = 0;
+        let isInTaskSelection = false;
+
+        const correctNauryzIngredients = ["Ет", "Су", "Тұз", "Күрт", "Айран", "Бидай", "Күріш"];
+        let selectedIngredients = [];
+        let nauryzAttempts = 0;
+
+        function updateScore() { document.getElementById('score-value').textContent = score; }
+        function addPoints(points) { score += points; updateScore(); }
+
+        function createConfetti() {
+            for (let i = 0; i < 80; i++) {
+                const c = document.createElement('div');
+                c.style.position = 'fixed'; c.style.width = '12px'; c.style.height = '12px';
+                c.style.background = ['#FFD700', '#00AEEF', '#FFFFFF', '#FF69B4'][Math.floor(Math.random()*4)];
+                c.style.left = Math.random() * 100 + 'vw'; c.style.top = '-20px'; c.style.zIndex = '9999';
+                document.body.appendChild(c);
+                setTimeout(() => {
+                    c.style.transition = 'all 3.5s linear';
+                    c.style.transform = `translateY(${window.innerHeight + 150}px) rotate(${Math.random()*800}deg)`;
+                    c.style.opacity = '0';
+                }, 30);
+            }
+        }
+
+        function renderSubjects() {
+            const container = document.getElementById('subject-buttons');
+            container.innerHTML = '';
+            Object.keys(subjectsData).forEach(key => {
+                const s = subjectsData[key];
+                const btn = document.createElement('div');
+                btn.className = 'subject-btn';
+                btn.innerHTML = `<span style="font-size:65px;">${s.icon}</span><br>${s.name}`;
+                btn.onclick = () => openSubject(key);
+                container.appendChild(btn);
+            });
+        }
+
+        function openSubject(key) {
+            currentSubjectKey = key;
+            const subject = subjectsData[key];
+            document.getElementById('main-screen').classList.remove('active');
+            document.getElementById('subject-screen').classList.add('active');
+            document.getElementById('subject-title').textContent = subject.name;
+
+            const list = document.getElementById('themes-list');
+            list.innerHTML = '';
+            subject.themes.forEach(theme => {
+                const card = document.createElement('div');
+                card.className = 'ornament-frame';
+                card.style.cursor = 'pointer';
+                card.innerHTML = `<h3 style="font-size:34px; text-align:center; color:#00AEEF;">${theme.title}</h3>
+                                  <p style="text-align:center; font-size:26px; margin-top:18px; color:#555;">Нажми, чтобы начать ✨</p>`;
+                card.onclick = () => startLesson(theme);
+                list.appendChild(card);
+            });
+            document.getElementById('global-back-btn').style.display = 'flex';
+        }
+
+        function startLesson(theme) {
+            currentTheme = theme;
+            allThemeTasks = theme.tasks || [];
+            document.getElementById('subject-screen').classList.remove('active');
+            document.getElementById('lesson-screen').classList.add('active');
+            document.getElementById('theme-title').textContent = theme.title;
+            document.getElementById('explanation-section').style.display = 'block';
+            document.getElementById('practice-section').style.display = 'none';
+            document.getElementById('game-section').style.display = 'none';
+            document.getElementById('explanation-text').innerHTML = theme.explanation;
+        }
+
+        function startPractice() {
+            document.getElementById('explanation-section').style.display = 'none';
+            isInTaskSelection = true;
+
+            if (currentSubjectKey === 'science' && currentTheme.title.includes('Наурыз')) {
+                startNauryzGame();
+                return;
+            }
+            showTaskTypeSelection();
+        }
+
+        function showTaskTypeSelection() {
+            const types = [...new Set(allThemeTasks.map(t => t.type))];
+            let html = `<h3 style="color:#FFD700; font-size:34px; text-align:center; margin:30px 0;">Выбери тип заданий</h3>`;
+            html += `<div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap:25px; max-width:900px; margin:0 auto;">`;
+           
+            if (types.includes('choice'))
+                html += `<div onclick="startTaskType('choice')" class="ornament-frame" style="text-align:center; padding:40px 20px;">
+                            <div style="font-size:80px;">📋</div>
+                            <h3 style="font-size:32px; color:#00AEEF;">Задание 1</h3>
+                            <p style="font-size:26px; color:#555;">Выбери правильный ответ</p>
+                            <div style="color:#FFD700;margin-top:10px;">+10 баллов</div>
+                         </div>`;
+           
+            if (types.includes('input'))
+                html += `<div onclick="startTaskType('input')" class="ornament-frame" style="text-align:center; padding:40px 20px;">
+                            <div style="font-size:80px;">✍️</div>
+                            <h3 style="font-size:32px; color:#00AEEF;">Задание 2</h3>
+                            <p style="font-size:26px; color:#555;">Напиши ответ сам</p>
+                            <div style="color:#FFD700;margin-top:10px;">+15 баллов</div>
+                         </div>`;
+           
+            html += `</div><div style="text-align:center; margin-top:40px;"><button onclick="goBackToExplanation()" class="nav-btn">← Вернуться к теории</button></div>`;
+           
+            document.getElementById('practice-section').innerHTML = html;
+            document.getElementById('practice-section').style.display = 'block';
+        }
+
+        function startTaskType(type) {
+            currentTaskIndex = 0;
+            currentTasks = allThemeTasks.filter(t => t.type === type);
+            isInTaskSelection = false;
+            document.getElementById('practice-section').innerHTML = `
+                <h3 style="color:#FFD700; font-size:32px; text-align:center;">
+                    Задание <span id="task-counter">1</span> / ${currentTasks.length}
+                </h3>
+                <div id="question-area"></div>
+                <div id="feedback" style="margin-top:30px; font-size:38px; text-align:center; min-height:80px;"></div>
+                <div id="next-btn-container" style="display:none; text-align:center; margin-top:25px;">
+                    <button onclick="nextTask()" class="nav-btn">Следующее задание →</button>
+                </div>
+            `;
+            showCurrentTask();
+        }
+
+        function showCurrentTask() {
+            const task = currentTasks[currentTaskIndex];
+            document.getElementById('task-counter').textContent = `${currentTaskIndex + 1} / ${currentTasks.length}`;
+            const area = document.getElementById('question-area');
+            area.innerHTML = `<div class="task"><strong>${task.q}</strong></div>`;
+
+            if (task.type === "choice") handleChoiceTask(task);
+            else if (task.type === "input") handleInputTask(task);
+        }
+
+        function handleChoiceTask(task) {
+            const container = document.createElement('div');
+            container.className = 'options';
+            task.options.forEach(option => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.textContent = option;
+                btn.onclick = () => checkAnswer(option, task.correct, btn);
+                container.appendChild(btn);
+            });
+            document.getElementById('question-area').appendChild(container);
+        }
+
+        function handleInputTask(task) {
+            const html = `
+                <div style="max-width:720px; margin:30px auto;">
+                    <input type="text" id="answer-input" placeholder="Напиши ответ здесь..." autocomplete="off">
+                    <button onclick="checkInputAnswer()" class="nav-btn" style="background:#00AEEF; color:white; margin-top:25px; width:100%; padding:25px; font-size:26px;">
+                        Проверить ✅
+                    </button>
+                    ${task.hint ? `<p style="text-align:center; margin-top:20px; color:#555; font-size:24px;">💡 ${task.hint}</p>` : ''}
+                </div>`;
+            document.getElementById('question-area').innerHTML += html;
+            setTimeout(() => document.getElementById('answer-input').focus(), 100);
+        }
+
+        function checkInputAnswer() {
+            const userAnswer = document.getElementById('answer-input').value.trim().toLowerCase();
+            const task = currentTasks[currentTaskIndex];
+            const feedback = document.getElementById('feedback');
+
+            if (userAnswer === task.correct.toString().toLowerCase()) {
+                feedback.innerHTML = `✅ Правильно! +15 баллов 🎉`;
+                feedback.style.color = '#00AEEF';
+                addPoints(15);
+                playCorrect();
+                createConfetti();
+            } else {
+                feedback.innerHTML = `❌ Неправильно.<br>Правильно: <strong>${task.correct}</strong>`;
+                feedback.style.color = '#FF4444';
+                playWrong();
+            }
+            document.getElementById('next-btn-container').style.display = 'block';
+        }
+
+        function checkAnswer(selected, correct, clickedBtn) {
+            const feedback = document.getElementById('feedback');
+            document.querySelectorAll('.option-btn').forEach(b => b.disabled = true);
+
+            if (selected === correct) {
+                feedback.innerHTML = `✅ Правильно! +10 баллов 🎉`;
+                feedback.style.color = '#00AEEF';
+                clickedBtn.style.background = '#FFD700';
+                clickedBtn.style.color = '#00AEEF';
+                addPoints(10);
+                playCorrect();
+                createConfetti();
+            } else {
+                feedback.innerHTML = `❌ Неправильно.<br>Правильно: <strong>${correct}</strong>`;
+                feedback.style.color = '#FF4444';
+                playWrong();
+            }
+            document.getElementById('next-btn-container').style.display = 'block';
+        }
+
+        function nextTask() {
+            currentTaskIndex++;
+            if (currentTaskIndex < currentTasks.length) {
+                showCurrentTask();
+            } else {
+                document.getElementById('success-modal').style.display = 'flex';
+                document.getElementById('modal-text').innerHTML = `Отличная работа!<br>Ты успешно завершил задания!<br><strong>+20 бонусных баллов</strong>`;
+                addPoints(20);
+                createConfetti();
+                playCorrect();
+            }
+        }
+
+        // ====================== ИГРА НАУРЫЗ-КОЖЕ ======================
+        function startNauryzGame() {
+            document.getElementById('practice-section').style.display = 'none';
+            document.getElementById('game-section').style.display = 'block';
+            nauryzAttempts = 0;
+            resetNauryzGame(true);
+        }
+
+        function resetNauryzGame(isFirst = false) {
+            selectedIngredients = [];
+            nauryzAttempts++;
+
+            const container = document.getElementById('ingredients-container');
+            container.innerHTML = '';
+
+            let allIngredients = ["Ет", "Су", "Тұз", "Күрт", "Айран", "Бидай", "Күріш", "Алма", "Шоколад", "Кәмпит", "Сәбіз"];
+            allIngredients.sort(() => Math.random() - 0.5);
+
+            allIngredients.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'ingredient';
+                div.textContent = item;
+                div.draggable = true;
+                div.ondragstart = (e) => e.dataTransfer.setData("text", item);
+                container.appendChild(div);
+            });
+
+            document.getElementById('pot-content').innerHTML = '';
+            document.getElementById('check-game-btn').style.display = 'inline-block';
+            document.getElementById('reset-game-btn').style.display = isFirst ? 'none' : 'inline-block';
+            document.getElementById('game-feedback').innerHTML = '';
+        }
+
+        function allowDrop(ev) { ev.preventDefault(); }
+
+        function dropToPot(ev) {
+            ev.preventDefault();
+            const item = ev.dataTransfer.getData("text");
+            if (!selectedIngredients.includes(item) && selectedIngredients.length < 7) {
+                selectedIngredients.push(item);
+                updatePotDisplay();
+            }
+        }
+
+        function updatePotDisplay() {
+            const potContent = document.getElementById('pot-content');
+            potContent.innerHTML = selectedIngredients.map(item =>
+                `<span class="pot-ingredient" draggable="true" ondragstart="dragFromPot(event)" data-item="${item}">${item}</span>`
+            ).join('');
+        }
+
+        window.dragFromPot = function(e) {
+            e.dataTransfer.setData("text", e.target.getAttribute('data-item'));
+        };
+
+        function setupReturnDrop() {
+            const container = document.getElementById('ingredients-container');
+            container.ondragover = (e) => e.preventDefault();
+            container.ondrop = (e) => {
+                e.preventDefault();
+                const item = e.dataTransfer.getData("text");
+                const index = selectedIngredients.indexOf(item);
+                if (index > -1) {
+                    selectedIngredients.splice(index, 1);
+                    updatePotDisplay();
+                }
+            };
+        }
+
+        function checkGameResult() {
+            const feedback = document.getElementById('game-feedback');
+            const correctCount = selectedIngredients.filter(item => correctNauryzIngredients.includes(item)).length;
+            let points = 30;
+            if (nauryzAttempts === 2) points = 20;
+            if (nauryzAttempts >= 3) points = 10;
+
+            if (correctCount >= 7 && selectedIngredients.length === 7) {
+                feedback.innerHTML = `🎉 Керемет! Ты правильно собрал наурыз-коже!<br>+${points} баллов`;
+                feedback.style.color = '#00AEEF';
+                addPoints(points);
+                playCorrect();
+                createConfetti();
+
+                setTimeout(() => {
+                    document.getElementById('success-modal').style.display = 'flex';
+                    document.getElementById('modal-text').innerHTML = `Ты отлично справился с уроком по познанию мира! 🌸`;
+                }, 1500);
+            } else {
+                feedback.innerHTML = `❌ Не совсем правильно.<br>В наурыз-коже должно быть ровно 7 правильных продуктов.<br>Попробуй ещё раз!`;
+                feedback.style.color = '#FF4444';
+                playWrong();
+                document.getElementById('reset-game-btn').style.display = 'inline-block';
+            }
+        }
+
+        // ====================== НАВИГАЦИЯ ======================
+        function goBackFromLesson() {
+            if (document.getElementById('game-section').style.display === 'block') {
+                document.getElementById('game-section').style.display = 'none';
+                document.getElementById('explanation-section').style.display = 'block';
+            } else if (document.getElementById('practice-section').style.display === 'block') {
+                if (!isInTaskSelection) {
+                    showTaskTypeSelection();
+                } else {
+                    goBackToExplanation();
+                }
+            } else {
+                goBackToThemes();
+            }
+        }
+
+        function goBackToExplanation() {
+            document.getElementById('practice-section').style.display = 'none';
+            document.getElementById('explanation-section').style.display = 'block';
+            isInTaskSelection = false;
+        }
+
+        function goBackToThemes() {
+            document.getElementById('lesson-screen').classList.remove('active');
+            document.getElementById('subject-screen').classList.add('active');
+        }
+
+        function goBackToMain() {
+            document.getElementById('subject-screen').classList.remove('active');
+            document.getElementById('main-screen').classList.add('active');
+            document.getElementById('global-back-btn').style.display = 'none';
+        }
+
+        function goBack() {
+            if (document.getElementById('lesson-screen').classList.contains('active')) {
+                goBackFromLesson();
+            } else if (document.getElementById('subject-screen').classList.contains('active')) {
+                goBackToMain();
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('success-modal').style.display = 'none';
+            goBackToThemes();
+        }
+
+        // ====================== ЗАПУСК ======================
+        window.onload = () => {
+            updateScore();
+            renderSubjects();
+            setTimeout(setupReturnDrop, 500);
+
+            // Разблокируем звук после первого клика по странице
+            document.body.addEventListener('click', unlockAudio, { once: true });
+        };
+    </script>
+</body>
+</html>
